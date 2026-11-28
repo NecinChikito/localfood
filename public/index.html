@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>LocalFood | Directorio Gastronómico - Aguachica, Cesar</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="LocalFood" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pwa.css" />
+  <link rel="stylesheet" href="splash.css" />
+</head>
+<body class="splash-lock">
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="splash" role="status" aria-label="Cargando LocalFood">
+    <div class="splash-logo">
+      <span class="splash-ring"></span>
+      <span class="splash-ring"></span>
+      <span class="splash-ring"></span>
+      <img class="splash-icon" src="icons/localfood-192.png" alt="LocalFood" />
+    </div>
+    <div class="splash-text">
+      <h1>Local<span>Food</span></h1>
+      <p>Aguachica, Cesar • Directorio Gastronómico</p>
+    </div>
+    <div class="splash-bar"></div>
+  </div>
+
+  <!-- BARRA SUPERIOR DE SIMULACIÓN DE ACTORES (MODO DEMO ACADÉMICA) -->
+  <div class="role-simulator">
+    <div class="role-simulator-inner">
+      <span class="sim-badge">🧪 MODO PRUEBA</span>
+      <div class="sim-controls">
+        <label for="roleSelect">Simular actor:</label>
+        <select id="roleSelect" onchange="changeActorRole(this.value)">
+          <option value="guest">👤 Visitante</option>
+          <option value="user">🙋 Cliente</option>
+          <option value="owner">🍽️ Mi Restaurante</option>
+          <option value="admin">🛡️ Administrador</option>
+        </select>
+
+        <select id="ownerRestaurantSelect" class="hidden" onchange="changeManagedRestaurant(this.value)" title="Selecciona qué restaurante administrar">
+        </select>
+
+        <button class="btn-reset" onclick="resetDemoData()" title="Restaurar datos originales">🔄 Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand" onclick="switchView('directory')">
+        <img
+          class="brand-logo"
+          src="./assets/icon.png"
+          alt="LocalFood"
+        />
+        <div>
+          <h1>Local<span>Food</span></h1>
+          <p>📍 Aguachica, Cesar</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" id="nav-directory" onclick="switchView('directory')"><span class="nav-ico">🍴</span>Directorio</button>
+        <button class="nav-btn" id="nav-apply" onclick="switchView('apply')"><span class="nav-ico">🏪</span>Tengo un restaurante</button>
+        <button class="nav-btn hidden" id="nav-owner" onclick="switchView('owner')"><span class="nav-ico">🍽️</span>Mi Restaurante</button>
+        <button class="nav-btn hidden" id="nav-admin" onclick="switchView('admin')"><span class="nav-ico">🛡️</span>Panel Admin <span id="adminBadge" class="badge-count">0</span></button>
+      </nav>
+
+      <div class="user-status" id="userStatusBox">
+        <!-- Renderizado dinámico según actor -->
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- ==========================================
+         VISTA 1: DIRECTORIO PÚBLICO (RF-01 a RF-04, RF-13)
+         ========================================== -->
+    <section id="view-directory" class="view-section active">
+      
+      <!-- Carrusel Destacado Exclusivo Plan Premium (RF-13) -->
+      <div class="premium-banner-section">
+        <div class="section-title-row">
+          <h2>🔥 Ofertas destacadas <span class="tag-premium">⭐ Premium</span></h2>
+        </div>
+        <div id="premiumCarousel" class="premium-carousel">
+          <!-- Renderizado JS -->
+        </div>
+      </div>
+
+      <!-- Buscador y Filtros por Categoría (RF-02) -->
+      <div class="search-filter-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar restaurante..." oninput="renderDirectory()" />
+        </div>
+        <div id="categoryFilters" class="category-pills">
+          <!-- Renderizado JS -->
+        </div>
+      </div>
+
+      <!-- Listado de Restaurantes Publicados (RF-01) -->
+      <div class="section-title-row">
+        <h2>🍴 Restaurantes</h2>
+        <span id="resultsCount" class="text-muted"></span>
+      </div>
+      <div id="restaurantGrid" class="restaurant-grid">
+        <!-- Renderizado JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VISTA 2: SOLICITUD "TENGO UN RESTAURANTE" (RF-07)
+         ========================================== -->
+    <section id="view-apply" class="view-section hidden">
+      <div class="card form-card">
+        <h2>🏪 Registra tu restaurante</h2>
+        <p class="text-muted">Un administrador revisa cada solicitud antes de publicarla.</p>
+        
+        <form id="applyForm" onsubmit="submitRestaurantApplication(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>🏷️ Nombre del restaurante *</label>
+              <input type="text" id="appName" required placeholder="Ej. Asados El Cacique" />
+            </div>
+            <div class="form-group">
+              <label>🍴 Categoría *</label>
+              <select id="appCategory" required></select>
+            </div>
+            <div class="form-group">
+              <label>👤 Propietario o encargado *</label>
+              <input type="text" id="appOwner" required placeholder="Ej. Carlos Pérez" />
+            </div>
+            <div class="form-group">
+              <label>📱 WhatsApp (10 dígitos) *</label>
+              <input type="tel" id="appPhone" required pattern="[0-9]{10}" placeholder="Ej. 3151234567" />
+            </div>
+            <div class="form-group full-width">
+              <label>📍 Dirección en Aguachica *</label>
+              <input type="text" id="appAddress" required placeholder="Ej. Calle 5 # 14-22, Centro" />
+            </div>
+            <div class="form-group full-width">
+              <label>🕒 Horario *</label>
+              <input type="text" id="appHours" required placeholder="Ej. Lun a Dom: 11:30 AM - 10 PM" />
+            </div>
+            <div class="form-group full-width">
+              <label>📝 Descripción corta *</label>
+              <textarea id="appDesc" rows="3" required placeholder="Tu especialidad, ambiente..."></textarea>
+            </div>
+            <div class="form-group full-width checkbox-group">
+              <input type="checkbox" id="appDataPolicy" required />
+              <label for="appDataPolicy">Acepto la Política de Datos Personales (Ley 1581 de 2012). LocalFood es solo un directorio, sin domicilios propios.</label>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">📨 Enviar solicitud</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VISTA 3: PANEL "MI RESTAURANTE" (RF-09 a RF-14)
+         ========================================== -->
+    <section id="view-owner" class="view-section hidden">
+      <div id="ownerDashboardContent">
+        <!-- Renderizado dinámico en JS según el restaurante administrado -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VISTA 4: PANEL ADMINISTRADOR (RF-08, RF-15)
+         ========================================== -->
+    <section id="view-admin" class="view-section hidden">
+      <div id="adminDashboardContent">
+        <!-- Renderizado dinámico en JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PERFIL DETALLADO DEL RESTAURANTE (RF-03, RF-04, RF-06) -->
+  <div id="restaurantModal" class="modal-overlay hidden" onclick="closeModalOnBg(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeRestaurantModal()">✕</button>
+      <div id="modalBody">
+        <!-- Renderizado JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES (TOAST) -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- INSTALAR APP (PWA) -->
+  <div id="pwaPopup" class="pwa-popup hidden" role="dialog" aria-labelledby="pwaTitle">
+    <button id="pwaCloseBtn" class="pwa-close" aria-label="Cerrar">✕</button>
+    <div class="pwa-head">
+      <img class="pwa-icon" src="icons/localfood-192.png" alt="" />
+      <div>
+        <h3 id="pwaTitle">Instala Local<span>Food</span></h3>
+        <p class="pwa-sub">Aguachica, Cesar</p>
+      </div>
+    </div>
+    <p class="pwa-text">Ten el directorio en tu pantalla de inicio y ábrelo al instante, como una app más.</p>
+    <div id="pwaHelp" class="pwa-help hidden"></div>
+    <button id="pwaInstallBtn" class="btn-primary">Instalar app</button>
+  </div>
+  <button id="pwaTab" class="pwa-tab hidden" aria-label="Instalar LocalFood" aria-expanded="false">
+    <img src="icons/localfood-192.png" alt="" />
+    <span>Instalar</span>
+  </button>
+
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+  <script src="splash.js"></script>
+</body>
+</html>

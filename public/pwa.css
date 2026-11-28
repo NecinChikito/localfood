@@ -1,0 +1,110 @@
+/* =========================================================
+   INSTALAR APP (PWA) · popup + pestaña lateral
+   Usa las variables del tema definidas en styles.css
+   ========================================================= */
+.pwa-popup {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  max-width: 380px;
+  margin-left: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 14px 36px rgba(120, 60, 20, 0.28);
+  z-index: 160;
+  transform: translateY(24px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.1), opacity 0.25s ease;
+}
+.pwa-popup.show { transform: none; opacity: 1; pointer-events: auto; }
+
+.pwa-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-white);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.pwa-close:hover { background: var(--primary-red); color: var(--on-primary); }
+
+.pwa-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 34px;
+  margin-bottom: 10px;
+}
+.pwa-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(232, 116, 47, 0.35);
+}
+.pwa-head h3 { font-size: 1.1rem; }
+.pwa-head h3 span { color: var(--primary-red); }
+.pwa-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+.pwa-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.pwa-help {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.pwa-help strong { color: var(--primary-red-hover); }
+
+/* Pestaña que queda guardada a la derecha */
+.pwa-tab {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 110px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-red);
+  color: var(--on-primary);
+  border: none;
+  padding: 8px 10px 8px 8px;
+  border-radius: 16px 0 0 16px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  z-index: 160;
+  box-shadow: -3px 4px 14px rgba(232, 116, 47, 0.4);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.1), background 0.2s;
+}
+.pwa-tab.show { transform: none; }
+.pwa-tab:hover { background: var(--primary-red-hover); }
+.pwa-tab img { width: 28px; height: 28px; border-radius: 8px; }
+.pwa-tab span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.3s; }
+.pwa-tab:hover span, .pwa-tab:focus-visible span { max-width: 90px; }
+
+@media (min-width: 900px) {
+  .pwa-popup { left: auto; right: 20px; bottom: 20px; }
+  .pwa-tab { bottom: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-popup, .pwa-tab { transition: none; }
+}

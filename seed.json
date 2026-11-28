@@ -1,0 +1,194 @@
+{
+  "restaurants": [
+    {
+      "id": "r1",
+      "name": "Brasas del Cesar",
+      "category": "Carnes y Asados",
+      "status": "PUBLICADO",
+      "plan": "PREMIUM",
+      "subStatus": "ACTIVA",
+      "subExpiry": "2026-12-31",
+      "address": "Calle 5 # 18-45, Centro, Aguachica",
+      "hours": "Lun a Dom: 11:30 AM - 10:30 PM",
+      "phone": "3154448899",
+      "whatsapp": "573154448899",
+      "instagram": "https://instagram.com",
+      "description": "Especialistas en punta de anca, churrasco al carbón y cortes madurados en el corazón de Aguachica.",
+      "images": [
+        "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80"
+      ],
+      "videos": [
+        {
+          "id": "v1",
+          "title": "Parrilla en vivo fin de semana",
+          "durationSec": 12
+        },
+        {
+          "id": "v2",
+          "title": "Preparación Punta de Anca",
+          "durationSec": 15
+        }
+      ],
+      "menu": [
+        {
+          "id": "m1",
+          "name": "Punta de Anca 350g",
+          "desc": "Acompañada de yuca al vapor, papa cocida y ensalada.",
+          "price": 42000
+        },
+        {
+          "id": "m2",
+          "name": "Picada Morrocoyera (2 personas)",
+          "desc": "Lomo de res, cerdo, chorizo artesanal, patacón y queso costeño.",
+          "price": 58000
+        }
+      ],
+      "offers": [
+        {
+          "id": "o1",
+          "title": "2x1 en Limonada Cerezada con cualquier corte",
+          "discount": "PROMO PREMIUM",
+          "active": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev1",
+          "userId": "u9",
+          "userName": "Andrés Quintero",
+          "rating": 5,
+          "comment": "Excelente término de la carne y atención muy rápida."
+        },
+        {
+          "id": "rev2",
+          "userId": "u1",
+          "userName": "María Fernanda Gómez (Cliente)",
+          "rating": 4,
+          "comment": "Muy buena sazón, el patacón con queso es delicioso."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Sazón Morrocoyero",
+      "category": "Típica Costeña",
+      "status": "PUBLICADO",
+      "plan": "FREE",
+      "subStatus": "ACTIVA",
+      "subExpiry": "N/A",
+      "address": "Carrera 12 # 7-10, Barrio San Martín, Aguachica",
+      "hours": "Lun a Sáb: 7:00 AM - 4:00 PM",
+      "phone": "3102223344",
+      "whatsapp": "573102223344",
+      "instagram": "https://facebook.com",
+      "description": "Desayunos criollos, sancocho trifásico, mote de queso y almuerzos ejecutivos con sabor casero.",
+      "images": [
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"
+      ],
+      "videos": [
+        {
+          "id": "v3",
+          "title": "Mote de queso recién hecho",
+          "durationSec": 5
+        }
+      ],
+      "menu": [
+        {
+          "id": "m3",
+          "name": "Mote de Queso Tradicional",
+          "desc": "Con arroz con coco, patacón y aguacate.",
+          "price": 22000
+        },
+        {
+          "id": "m4",
+          "name": "Sancocho de Costilla",
+          "desc": "Porción grande con arroz blanco y ají casero.",
+          "price": 24000
+        }
+      ],
+      "offers": [
+        {
+          "id": "o2",
+          "title": "Jugo natural gratis en almuerzos antes de las 12:00 PM",
+          "discount": "OFERTA DÍA",
+          "active": true
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev3",
+          "userId": "u8",
+          "userName": "Camilo Rangel",
+          "rating": 5,
+          "comment": "El mejor mote de queso de Aguachica."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "La Estación Burger & Pizza",
+      "category": "Comida Rápida",
+      "status": "PUBLICADO",
+      "plan": "PREMIUM",
+      "subStatus": "ACTIVA",
+      "subExpiry": "2026-11-30",
+      "address": "Calle 3 # 25-12, Avenida Kennedy, Aguachica",
+      "hours": "Mar a Dom: 5:00 PM - 11:45 PM",
+      "phone": "3209991122",
+      "whatsapp": "573209991122",
+      "instagram": "https://instagram.com",
+      "description": "Hamburguesas artesanales en pan brioche, perros calientes especiales y pizzas a la leña.",
+      "images": [
+        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
+      ],
+      "videos": [
+        {
+          "id": "v4",
+          "title": "Hamburguesa Doble Bacon al grill",
+          "durationSec": 14
+        }
+      ],
+      "menu": [
+        {
+          "id": "m5",
+          "name": "Burger Aguachica Doble Carne",
+          "desc": "300g de res artesanal, queso cheddar, tocineta y papas rústicas.",
+          "price": 29000
+        },
+        {
+          "id": "m6",
+          "name": "Pizza Hawaiana Artesanal (8 porciones)",
+          "desc": "Masa madurada 48h, mozzarella y piña caramelizada.",
+          "price": 38000
+        }
+      ],
+      "offers": [
+        {
+          "id": "o3",
+          "title": "Combo Pareja: 2 Burgers + Papas + Gaseosa por $52.000",
+          "discount": "-20% HOY",
+          "active": true
+        }
+      ],
+      "reviews": []
+    }
+  ],
+  "applications": [
+    {
+      "id": "app1",
+      "name": "Café & Postres La Quinta",
+      "category": "Cafetería y Postres",
+      "owner": "Laura Lobo",
+      "phone": "3147776655",
+      "address": "Calle 5 # 10-30, Aguachica",
+      "hours": "Lun a Sáb: 2:00 PM - 9:00 PM",
+      "description": "Café de origen, tortas frías, cheesecakes y malteadas.",
+      "status": "PENDIENTE"
+    }
+  ]
+}
