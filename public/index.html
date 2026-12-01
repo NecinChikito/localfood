@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pwa.css" />
   <link rel="stylesheet" href="splash.css" />
+  <link rel="stylesheet" href="terms.css" />
 </head>
 <body class="splash-lock">
 
@@ -198,6 +199,40 @@
   <!-- CONTENEDOR DE NOTIFICACIONES (TOAST) -->
   <div id="toastContainer" class="toast-container"></div>
 
+  <!-- TÉRMINOS Y CONDICIONES (obligatorio) -->
+  <div id="termsOverlay" class="terms-overlay" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="terms-card">
+      <div class="terms-head">
+        <img class="terms-icon" src="icons/localfood-192.png" alt="" />
+        <div>
+          <h2 id="termsTitle">Términos y condiciones</h2>
+          <p>LocalFood · Aguachica, Cesar</p>
+        </div>
+      </div>
+      <p class="terms-note">🧪 Por motivos de demostración, esta ventana aparece cada vez que abres la app.</p>
+      <div class="terms-body">
+        <h3>📖 ¿Qué es LocalFood?</h3>
+        <p>Es un directorio informativo de restaurantes de Aguachica. No vendemos comida, no hacemos domicilios ni procesamos pagos: los pedidos los coordinas directamente con cada restaurante.</p>
+        <h3>🍽️ Información de los restaurantes</h3>
+        <p>Menús, precios, horarios y ofertas los publica cada restaurante, que es responsable de mantenerlos al día. Pueden cambiar sin previo aviso.</p>
+        <h3>⭐ Reseñas</h3>
+        <p>Deben ser honestas y respetuosas. Podemos eliminar las que sean ofensivas, falsas o spam.</p>
+        <h3>🏪 Restaurantes registrados</h3>
+        <p>Toda solicitud la revisa un administrador, que puede aprobarla, rechazarla o suspender un perfil que incumpla estos términos. Las funciones Premium dependen del plan activo.</p>
+        <h3>🔒 Datos personales</h3>
+        <p>Conforme a la Ley 1581 de 2012 (Colombia), usamos tus datos, como nombre y teléfono, solo para operar el directorio. No los vendemos y puedes pedir que se actualicen o eliminen.</p>
+        <h3>🧪 Versión de demostración</h3>
+        <p>Esta app es un prototipo académico. Por eso estos términos se muestran en cada ingreso y sus datos pueden reiniciarse en cualquier momento.</p>
+        <h3>✅ Aceptación</h3>
+        <p>Al presionar “Aceptar” confirmas que leíste y estás de acuerdo con estos términos.</p>
+      </div>
+      <div class="terms-foot">
+        <button id="termsAcceptBtn" class="btn-primary">✅ Aceptar</button>
+        <p class="terms-warning">En caso de no aceptar, no se permite el acceso a la app.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- INSTALAR APP (PWA) -->
   <div id="pwaPopup" class="pwa-popup hidden" role="dialog" aria-labelledby="pwaTitle">
     <button id="pwaCloseBtn" class="pwa-close" aria-label="Cerrar">✕</button>
@@ -220,5 +255,6 @@
   <script src="app.js"></script>
   <script src="pwa.js"></script>
   <script src="splash.js"></script>
+  <script src="terms.js"></script>
 </body>
 </html>
