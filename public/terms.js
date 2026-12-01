@@ -15,7 +15,18 @@
   }
   setInert(true);
 
+  // El botón "Aceptar" solo se habilita cuando están marcadas todas las casillas
+  var checks = overlay.querySelectorAll('.terms-cb');
+  function updateButton() {
+    var all = true;
+    Array.prototype.forEach.call(checks, function (c) { if (!c.checked) all = false; });
+    btn.disabled = !all;
+  }
+  Array.prototype.forEach.call(checks, function (c) { c.addEventListener('change', updateButton); });
+  updateButton();
+
   btn.addEventListener('click', function () {
+    if (btn.disabled) return;
     setInert(false);
     document.documentElement.classList.add('terms-ok');   // desbloquea el scroll de la página
     overlay.classList.add('terms-out');
@@ -26,5 +37,4 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.contains(overlay)) e.preventDefault();
   });
-  setTimeout(function () { btn.focus({ preventScroll: true }); }, 1800);
 })();
