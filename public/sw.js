@@ -1,7 +1,7 @@
 /* LocalFood · Service Worker (necesario para que el navegador permita instalar la PWA) */
-const CACHE = 'localfood-v3';
+const CACHE = 'localfood-v5';
 const SHELL = [
-  './', './index.html', './styles.css', './pwa.css', './splash.css', './app.js', './pwa.js', './splash.js',
+  './', './index.html', './styles.css', './pwa.css', './splash.css', './app.js', './pwa.js', './splash.js', './terms.css', './terms.js',
   './manifest.webmanifest', './assets/icon.png',
   './icons/localfood-192.png', './icons/localfood-512.png'
 ];

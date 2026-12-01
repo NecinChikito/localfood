@@ -201,8 +201,7 @@ function syncChanges() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: json
-      }).then(r => { if (!r.ok) delete syncedSnapshot[key]; })      // el servidor respondió con error
-        .catch(() => { delete syncedSnapshot[key]; });                 // sin conexión: se reintenta en el próximo cambio
+      }).catch(() => { delete syncedSnapshot[key]; }); // si falla, se reintenta en el próximo cambio
     });
   });
 }
